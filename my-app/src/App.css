@@ -1,0 +1,527 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Inter', 'Roboto', Arial, sans-serif;
+  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+  color: #0f172a;
+}
+
+.App {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+}
+
+.brand {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0f172a;
+}
+
+.brand-tag {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.ghost-btn,
+.link-btn,
+.pill-btn {
+  border: none;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: white;
+  padding: 14px 22px;
+  box-shadow: 0 18px 32px rgba(56, 189, 248, 0.18);
+}
+
+.ghost-btn {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  padding: 12px 18px;
+}
+
+.link-btn {
+  background: transparent;
+  color: #2563eb;
+  padding: 0;
+}
+
+.pill-btn {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+  padding: 8px 14px;
+}
+
+.auth-shell,
+.workspace-shell,
+.dashboard-shell {
+  max-width: 1260px;
+  margin: 20px auto 40px;
+  padding: 0 20px 40px;
+}
+
+.auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.auth-shell.otp-shell {
+  grid-template-columns: 1fr;
+}
+
+.auth-panel,
+.auth-aside,
+.hero-card,
+.overview-card,
+.restaurant-card,
+.dish-list li,
+.food-card,
+.dashboard-stat {
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+}
+
+.auth-panel,
+.hero-card,
+.overview-card,
+.restaurant-card,
+.food-card,
+.dashboard-stat {
+  padding: 32px;
+}
+
+.auth-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.auth-panel h1,
+.hero-card h1,
+.section-heading h2,
+.overview-card h2 {
+  margin: 0;
+  font-size: clamp(2rem, 2.2vw, 3rem);
+  line-height: 1.05;
+}
+
+.auth-panel p,
+.hero-card p,
+.section-heading p,
+.overview-card p,
+.restaurant-info p,
+.food-card-body p,
+.dish-list li,
+.food-type-pill span {
+  color: #475569;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.auth-form {
+  display: grid;
+  gap: 18px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.auth-form input,
+.hero-actions input {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  padding: 14px 16px;
+  font-size: 1rem;
+  outline: none;
+  background: #f8fafc;
+}
+
+.auth-form input:focus,
+.hero-actions input:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.auth-footer,
+.small-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.auth-footer p,
+.small-footer p {
+  margin: 0;
+  color: #64748b;
+}
+
+.auth-aside {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.auth-aside-register,
+.auth-aside {
+  min-height: 520px;
+}
+
+.stat-card {
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.12), #ffffff);
+  padding: 24px;
+}
+
+.stat-card span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.stat-card p {
+  margin: 10px 0 0;
+  color: #475569;
+}
+
+.hero-image,
+.hero-image-register {
+  min-height: 260px;
+  border-radius: 28px;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-image {
+  background-image: url('https://images.unsplash.com/photo-1514516875920-0e3d90b3cd27?auto=format&fit=crop&w=900&q=80');
+}
+
+.hero-image-register {
+  background-image: url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80');
+}
+
+.workspace-shell {
+  display: grid;
+  gap: 28px;
+}
+
+.hero-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: min(100%, 520px);
+}
+
+.category-grid,
+.food-type-grid,
+.restaurant-grid,
+.dish-list {
+  display: grid;
+  gap: 16px;
+}
+
+.category-grid {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.category-pill {
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: #f8fafc;
+  color: #334155;
+  padding: 14px 18px;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.category-pill.active {
+  color: #0f172a;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  display: grid;
+}
+
+.food-card {
+  overflow: hidden;
+  display: grid;
+  gap: 16px;
+}
+
+.food-card-image {
+  min-height: 210px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.food-card-image span {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.food-card-body {
+  display: grid;
+  gap: 14px;
+}
+
+.food-card-body h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.food-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.food-meta span {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.restaurant-section {
+  display: grid;
+  gap: 20px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.restaurant-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.restaurant-card {
+  overflow: hidden;
+}
+
+.restaurant-image {
+  min-height: 180px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.restaurant-image span {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  background: rgba(15, 23, 42, 0.85);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.restaurant-info {
+  padding: 22px 0 0;
+}
+
+.restaurant-info h3 {
+  margin: 0 0 8px;
+}
+
+.dashboard-top {
+  display: grid;
+  gap: 24px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.dashboard-stat {
+  padding: 24px;
+}
+
+.dashboard-stat span {
+  font-size: 2rem;
+  color: #2563eb;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+}
+
+.overview-card {
+  display: grid;
+  gap: 18px;
+}
+
+.sales-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.sales-card span {
+  color: #64748b;
+}
+
+.dish-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dish-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dish-list li:last-child {
+  border-bottom: none;
+}
+
+.full-card {
+  grid-column: span 2;
+}
+
+.food-type-grid {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.food-type-pill {
+  border-radius: 22px;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  transition: transform 0.2s ease;
+}
+
+.food-type-pill:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1080px) {
+  .auth-shell,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    flex-direction: column;
+  }
+
+  .full-card {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-bar,
+  .auth-shell,
+  .workspace-shell,
+  .dashboard-shell {
+    padding: 0 16px;
+  }
+
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-card h1,
+  .auth-panel h1 {
+    font-size: 2rem;
+  }
+
+  .stats-row,
+  .category-grid,
+  .card-grid,
+  .restaurant-grid,
+  .food-type-grid {
+    grid-template-columns: 1fr;
+  }
+}
